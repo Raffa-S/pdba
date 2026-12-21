@@ -172,6 +172,85 @@ section h2{margin-top:0;color:var(--biru)}
 <p>Transformasikan setiap persamaan, selesaikan sistem aljabar dalam \(X(s)\) dan \(Y(s)\) (eliminasi atau aturan Cramer), lalu cari invers masing-masing.</p>
 </section>
 
+<section data-menu="Latihan">
+<h2>Latihan soal</h2>
+<p>Coba kerjakan dulu, baru buka pembahasannya.</p>
+
+<h3>Deret pangkat</h3>
+
+<div class="contoh"><p><b>Soal 1.</b> \(y'-2y=0\)</p>
+<details><summary>Lihat pembahasan</summary>
+<p>Misalkan \(y=\sum a_nx^n\), maka \(y'=\sum na_nx^{n-1}\). Substitusi lalu geser indeks agar semua suku berpangkat \(x^n\):</p>
+\[\sum_{n=0}^{\infty}\big[(n+1)a_{n+1}-2a_n\big]x^n=0\]
+<p>Setiap koefisien harus nol:</p>
+\[a_{n+1}=\frac{2a_n}{n+1}\Rightarrow a_n=\frac{2^n}{n!}a_0\]
+\[y=a_0\sum_{n=0}^{\infty}\frac{(2x)^n}{n!}=a_0e^{2x}\]
+</details></div>
+
+<div class="contoh"><p><b>Soal 2.</b> \(y''-y=0\)</p>
+<details><summary>Lihat pembahasan</summary>
+<p>Substitusi deret dan geser indeks:</p>
+\[\sum_{n=0}^{\infty}\big[(n+2)(n+1)a_{n+2}-a_n\big]x^n=0\]
+\[a_{n+2}=\frac{a_n}{(n+2)(n+1)}\]
+<p>Indeks genap bergantung pada \(a_0\), indeks ganjil pada \(a_1\):</p>
+\[y=a_0\Big(1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots\Big)+a_1\Big(x+\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots\Big)\]
+\[y=a_0\cosh x+a_1\sinh x\]
+</details></div>
+
+<div class="contoh"><p><b>Soal 3.</b> \(y''-xy'-y=0\)</p>
+<details><summary>Lihat pembahasan</summary>
+<p>Perhatikan bahwa \(xy'=\sum na_nx^n\). Setelah substitusi:</p>
+\[\sum_{n=0}^{\infty}\big[(n+2)(n+1)a_{n+2}-(n+1)a_n\big]x^n=0\]
+\[a_{n+2}=\frac{a_n}{n+2}\]
+<p>Hitung beberapa koefisien:</p>
+\[a_2=\frac{a_0}{2},\ a_4=\frac{a_0}{8},\ a_6=\frac{a_0}{48}\]
+\[a_3=\frac{a_1}{3},\ a_5=\frac{a_1}{15},\ a_7=\frac{a_1}{105}\]
+\[y=a_0\Big(1+\frac{x^2}{2}+\frac{x^4}{8}+\cdots\Big)+a_1\Big(x+\frac{x^3}{3}+\frac{x^5}{15}+\cdots\Big)\]
+</details></div>
+
+<h3>Frobenius</h3>
+
+<div class="contoh"><p><b>Soal 4.</b> Klasifikasikan titik singular \(x(x-1)^2y''+y'+y=0\).</p>
+<details><summary>Lihat pembahasan</summary>
+<p>Bentuk baku memberikan</p>
+\[P(x)=Q(x)=\frac{1}{x(x-1)^2}\]
+<p>Titik singularnya \(x=0\) dan \(x=1\).</p>
+<p>Di \(x=0\): \(xP\) dan \(x^2Q\) analitik, sehingga <b>singular teratur</b>.</p>
+<p>Di \(x=1\): \((x-1)P=\dfrac{1}{x(x-1)}\) tidak analitik, sehingga <b>singular tak teratur</b>.</p>
+</details></div>
+
+<div class="contoh"><p><b>Soal 5.</b> \(2xy''+3y'-y=0,\ x\gt0\)</p>
+<details><summary>Lihat pembahasan</summary>
+<p>Titik \(x=0\) singular teratur. Misalkan \(y=\sum a_nx^{n+r}\), lalu substitusi:</p>
+\[\sum_{n=0}^{\infty}(n+r)(2n+2r+1)a_nx^{n+r-1}-\sum_{n=1}^{\infty}a_{n-1}x^{n+r-1}=0\]
+<p>Persamaan indisial: \(r(2r+1)=0\), jadi \(r=0\) atau \(r=-\tfrac12\). Rekursinya:</p>
+\[a_n=\frac{a_{n-1}}{(n+r)(2n+2r+1)}\]
+<p>Untuk \(r=0\) dengan \(a_0=1\):</p>
+\[y_1=1+\frac x3+\frac{x^2}{30}+\frac{x^3}{630}+\cdots\]
+<p>Untuk \(r=-\tfrac12\) dengan \(a_0=1\):</p>
+\[y_2=x^{-1/2}\Big(1+x+\frac{x^2}{6}+\frac{x^3}{90}+\cdots\Big)\]
+<p>Solusi umum: \(y=c_1y_1+c_2y_2\).</p>
+</details></div>
+
+<div class="contoh"><p><b>Soal 6.</b> \(x^2y''+xy'+\big(x^2-\tfrac14\big)y=0,\ x\gt0\)</p>
+<details><summary>Lihat pembahasan</summary>
+<p>Persamaan indisialnya \(r^2-\tfrac14=0\), jadi \(r=\pm\tfrac12\). Substitusi memberikan</p>
+\[\big[(n+r)^2-\tfrac14\big]a_n+a_{n-2}=0\]
+<p>Ambil akar terkecil \(r=-\tfrac12\):</p>
+\[n(n-1)a_n=-a_{n-2}\]
+<p>Untuk \(n=1\) diperoleh \(0\cdot a_1=0\), sehingga \(a_0\) dan \(a_1\) keduanya bebas.</p>
+\[y=x^{-1/2}(a_0\cos x+a_1\sin x)\]
+</details></div>
+
+<h3>Laplace</h3>
+
+<div class="contoh"><p><b>Soal 7.</b> Tentukan \(\mathcal{L}\{t\sin2t\}\).</p>
+<details><summary>Lihat pembahasan</summary>
+<p>Gunakan \(\mathcal{L}\{tf(t)\}=-F'(s)\) dengan \(F(s)=\dfrac{2}{s^2+4}\):</p>
+\[-\frac{d}{ds}\Big(\frac{2}{s^2+4}\Big)=\frac{4s}{(s^2+4)^2}\]
+</details></div>
+
+<div class="contoh"><p><b>Soal  
 <section data-menu="Buku">
 <h2>Buku</h2>
 <p>Persamaan Diferensial Biasa dan Terapannya, Bab 1 sampai 4.</p>
