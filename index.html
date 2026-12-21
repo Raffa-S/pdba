@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persamaan Diferensial Biasa</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
+<style>
+:root{color-scheme:light dark;--bg:#f7f9fc;--teks:#1b2440;--biru:#2846a8;--garis:#cfd8ea;--kotak:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#121828;--teks:#e4e9f5;--biru:#93aaff;--garis:#2c3756;--kotak:#1a2238}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--teks);font:18px/1.7 'Source Serif 4',Georgia,serif}
+header{padding:36px 24px;border-bottom:2px solid var(--biru);background-image:linear-gradient(var(--garis) 1px,transparent 1px),linear-gradient(90deg,var(--garis) 1px,transparent 1px);background-size:28px 28px}
+header h1,header p{margin:0;display:table;background:var(--bg);padding:2px 8px}
+.wadah{display:flex;gap:40px;max-width:1040px;margin:auto;padding:28px 24px}
+nav{width:220px;flex-shrink:0}
+nav button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-left:3px solid var(--garis);background:none;color:inherit;font:inherit;cursor:pointer}
+nav button[aria-current]{border-color:var(--biru);color:var(--biru);font-weight:700}
+main{flex:1;min-width:0;max-width:680px}
+section h2{margin-top:0;color:var(--biru)}
+.contoh{background:var(--kotak);border:1px solid var(--garis);border-radius:6px;padding:4px 18px;overflow-x:auto}
+@media(max-width:700px){.wadah{flex-direction:column;gap:20px}nav{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Persamaan Diferensial Biasa</h1>
+  <p>Tugas akhir: [Nama Anda], [NIM], [Program Studi]</p>
+</header>
+
+<div class="wadah">
+<nav id="menu" aria-label="Daftar materi"></nav>
+<main>
+
+<!-- ===== CARA MENAMBAH MATERI =====
+     Salin satu blok <section> ... </section>, tempel di bawahnya,
+     lalu ganti data-menu, judul, dan isinya. Menu terisi otomatis. -->
+
+<section data-menu="Beranda">
+  <h2>Selamat datang</h2>
+  <p>[Tulis pengantar singkat tentang website ini.]</p>
+</section>
+
+<section data-menu="Konsep dasar">
+  <h2>Konsep dasar</h2>
+  <p>[Tulis definisi, orde, dan derajat persamaan diferensial.]</p>
+  <div class="contoh">
+    <p>Contoh penulisan rumus:</p>
+    \[ \frac{dy}{dx} + P(x)\,y = Q(x) \]
+  </div>
+</section>
+
+<section data-menu="PDB orde satu">
+  <h2>PDB orde satu</h2>
+  <p>[Isi materi: variabel terpisah, homogen, eksak, linear.]</p>
+  <div class="contoh"><p><b>Contoh soal:</b> [soal]</p><p><b>Penyelesaian:</b> [langkah-langkah]</p></div>
+</section>
+
+<section data-menu="PDB orde dua">
+  <h2>PDB orde dua</h2>
+  <p>[Isi materi orde dua di sini.]</p>
+</section>
+
+<section data-menu="Latihan soal">
+  <h2>Latihan soal</h2>
+  <ol><li>[Soal 1]</li><li>[Soal 2]</li></ol>
+</section>
+
+<section data-menu="Tentang">
+  <h2>Tentang</h2>
+  <p>[Profil penyusun, dosen pembimbing, dan daftar pustaka.]</p>
+</section>
+
+</main>
+</div>
+
+<script>
+const bagian = [...document.querySelectorAll('main section')];
+const menu = document.getElementById('menu');
+function buka(i){
+  bagian.forEach((s,j)=>s.hidden = j!==i);
+  [...menu.children].forEach((b,j)=>j===i ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+}
+bagian.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.textContent = s.dataset.menu;
+  b.onclick = ()=>buka(i);
+  menu.appendChild(b);
+});
+buka(0);
+</script>
+</body>
+</html>
