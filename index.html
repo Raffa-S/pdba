@@ -19,6 +19,7 @@ nav{width:220px;flex-shrink:0}
 nav button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-left:3px solid var(--garis);background:none;color:inherit;font:inherit;cursor:pointer}
 nav button[aria-current]{border-color:var(--biru);color:var(--biru);font-weight:700}
 main{flex:1;min-width:0;max-width:680px}
+section{overflow-x:auto}a{color:var(--biru)}
 section h2{margin-top:0;color:var(--biru)}
 .contoh{background:var(--kotak);border:1px solid var(--garis);border-radius:6px;padding:4px 18px;overflow-x:auto}
 @media(max-width:700px){.wadah{flex-direction:column;gap:20px}nav{width:100%}}
@@ -34,46 +35,106 @@ section h2{margin-top:0;color:var(--biru)}
 <div class="wadah">
 <nav id="menu" aria-label="Daftar materi"></nav>
 <main>
-
-<!-- ===== CARA MENAMBAH MATERI =====
-     Salin satu blok <section> ... </section>, tempel di bawahnya,
-     lalu ganti data-menu, judul, dan isinya. Menu terisi otomatis. -->
-
 <section data-menu="Beranda">
-  <h2>Selamat datang</h2>
-  <p>[Tulis pengantar singkat tentang website ini.]</p>
+<h2>Selamat datang</h2>
+<p>Website ini berisi materi penyelesaian persamaan diferensial biasa (PDB) dengan deret pangkat, metode Frobenius, dan transformasi Laplace, dilengkapi buku serta arsip soal. Pilih halaman pada menu.</p>
 </section>
 
-<section data-menu="Konsep dasar">
-  <h2>Konsep dasar</h2>
-  <p>[Tulis definisi, orde, dan derajat persamaan diferensial.]</p>
-  <div class="contoh">
-    <p>Contoh penulisan rumus:</p>
-    \[ \frac{dy}{dx} + P(x)\,y = Q(x) \]
-  </div>
+<section data-menu="Deret pangkat">
+<h2>Metode deret pangkat</h2>
+<p>Deret pangkat di sekitar \(x_0\) berbentuk \(\sum_{n=0}^{\infty}a_n(x-x_0)^n\). Metode ini dipakai terutama untuk PD linear berkoefisien variabel.</p>
+<h3>Titik biasa dan titik singular</h3>
+<p>Tulis PD dalam bentuk baku \(y''+P(x)y'+Q(x)y=0\). Titik \(x_0\) disebut <b>titik biasa</b> jika \(P\) dan \(Q\) analitik di \(x_0\). Jika tidak, \(x_0\) disebut <b>titik singular</b>. Di sekitar titik biasa ada dua solusi deret yang bebas linear, dengan radius konvergensi minimal sejauh jarak ke titik singular terdekat (termasuk yang kompleks).</p>
+<h3>Langkah penyelesaian</h3>
+<ol>
+<li>Misalkan \(y=\sum a_nx^n\).</li>
+<li>Turunkan: \(y'=\sum_{n\ge1}na_nx^{n-1}\) dan \(y''=\sum_{n\ge2}n(n-1)a_nx^{n-2}\).</li>
+<li>Substitusikan ke PD.</li>
+<li>Geser indeks agar semua suku berpangkat sama.</li>
+<li>Samakan koefisien tiap pangkat dengan nol untuk memperoleh relasi rekursi.</li>
+<li>Nyatakan solusi dalam \(a_0\) dan \(a_1\).</li>
+</ol>
+<div class="contoh"><h3>Contoh 1: \(y''+y=0\)</h3>
+\[\sum_{n=0}^{\infty}\big[(n+2)(n+1)a_{n+2}+a_n\big]x^n=0\]
+\[a_{n+2}=-\frac{a_n}{(n+2)(n+1)}\]
+\[y=a_0\Big(1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots\Big)+a_1\Big(x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\Big)\]
+<p>Jadi \(y=a_0\cos x+a_1\sin x\).</p></div>
+<div class="contoh"><h3>Contoh 2 (persamaan Airy): \(y''-xy=0\)</h3>
+\[2a_2+\sum_{n=1}^{\infty}\big[(n+2)(n+1)a_{n+2}-a_{n-1}\big]x^n=0\]
+\[a_2=0,\qquad a_{n+2}=\frac{a_{n-1}}{(n+2)(n+1)}\]
+\[y=a_0\Big(1+\frac{x^3}{6}+\frac{x^6}{180}+\cdots\Big)+a_1\Big(x+\frac{x^4}{12}+\frac{x^7}{504}+\cdots\Big)\]</div>
 </section>
 
-<section data-menu="PDB orde satu">
-  <h2>PDB orde satu</h2>
-  <p>[Isi materi: variabel terpisah, homogen, eksak, linear.]</p>
-  <div class="contoh"><p><b>Contoh soal:</b> [soal]</p><p><b>Penyelesaian:</b> [langkah-langkah]</p></div>
+<section data-menu="Frobenius">
+<h2>Metode Frobenius</h2>
+<p>Titik singular \(x_0\) disebut <b>singular teratur</b> jika \((x-x_0)P(x)\) dan \((x-x_0)^2Q(x)\) analitik di \(x_0\). Di titik seperti ini dicari solusi berbentuk
+\[y=\sum_{n=0}^{\infty}a_nx^{n+r},\qquad a_0\ne0\]
+(untuk \(x_0=0\), \(x\gt0\)).</p>
+<h3>Persamaan indisial</h3>
+\[r(r-1)+p_0r+q_0=0,\quad p_0=\lim_{x\to0}xP(x),\ q_0=\lim_{x\to0}x^2Q(x)\]
+<h3>Tiga kasus akar (\(r_1\ge r_2\) real)</h3>
+<ol>
+<li>\(r_1-r_2\) bukan bilangan bulat: \(y_1=\sum a_nx^{n+r_1}\), \(y_2=\sum b_nx^{n+r_2}\).</li>
+<li>\(r_1=r_2\): \(y_2=y_1\ln x+\sum_{n\ge1}b_nx^{n+r_1}\).</li>
+<li>\(r_1-r_2\) bulat positif: \(y_2=Cy_1\ln x+\sum_{n\ge0}b_nx^{n+r_2}\), dengan \(C\) boleh bernilai nol.</li>
+</ol>
+<div class="contoh"><h3>Contoh: \(2xy''+y'+y=0\)</h3>
+<p>Di sini \(p_0=\tfrac12\) dan \(q_0=0\), sehingga \(r(r-\tfrac12)=0\), yaitu \(r_1=\tfrac12\), \(r_2=0\). Substitusi menghasilkan</p>
+\[a_n=-\frac{a_{n-1}}{(n+r)(2n+2r-1)},\quad n\ge1\]
+<p>Untuk \(r=\tfrac12\):</p>
+\[y_1=\sqrt{x}\Big(1-\frac{x}{3}+\frac{x^2}{30}-\frac{x^3}{630}+\cdots\Big)\]
+<p>Untuk \(r=0\):</p>
+\[y_2=1-x+\frac{x^2}{6}-\frac{x^3}{90}+\cdots\]
+<p>Solusi umum: \(y=c_1y_1+c_2y_2\).</p></div>
 </section>
 
-<section data-menu="PDB orde dua">
-  <h2>PDB orde dua</h2>
-  <p>[Isi materi orde dua di sini.]</p>
+<section data-menu="Laplace">
+<h2>Transformasi Laplace</h2>
+\[F(s)=\mathcal{L}\{f(t)\}=\int_0^{\infty}e^{-st}f(t)\,dt\]
+<p>Transformasi ada jika \(f\) kontinu sepotong-sepotong dan berorde eksponensial, untuk \(s\) yang cukup besar.</p>
+<h3>Tabel dasar</h3>
+\[\begin{array}{c|c} f(t)&F(s)\\ \hline 1&1/s\\ t^n&n!/s^{n+1}\\ e^{at}&1/(s-a)\\ \sin bt&b/(s^2+b^2)\\ \cos bt&s/(s^2+b^2)\\ \sinh bt&b/(s^2-b^2)\\ \cosh bt&s/(s^2-b^2)\\ u(t-a)&e^{-as}/s\\ \delta(t-a)&e^{-as}\end{array}\]
+<h3>Sifat penting</h3>
+\[\mathcal{L}\{af+bg\}=aF+bG\]
+\[\mathcal{L}\{e^{at}f(t)\}=F(s-a)\]
+\[\mathcal{L}\{u(t-a)f(t-a)\}=e^{-as}F(s)\]
+\[\mathcal{L}\{t^nf(t)\}=(-1)^nF^{(n)}(s)\]
+\[\mathcal{L}\{y'\}=sY-y(0)\]
+\[\mathcal{L}\{y''\}=s^2Y-sy(0)-y'(0)\]
+\[\mathcal{L}\Big\{\int_0^tf(\tau)g(t-\tau)\,d\tau\Big\}=F(s)G(s)\]
+<h3>Invers Laplace</h3>
+<p>Gunakan tabel, pecahan parsial, melengkapkan kuadrat, atau konvolusi.</p>
+<div class="contoh"><p><b>Melengkapkan kuadrat</b></p>
+\[\mathcal{L}^{-1}\Big\{\frac{s+3}{(s+1)^2+4}\Big\}=e^{-t}(\cos2t+\sin2t)\]
+<p><b>Konvolusi</b></p>
+\[\mathcal{L}^{-1}\Big\{\frac{1}{s^2(s-1)}\Big\}=\int_0^t\tau e^{t-\tau}d\tau=e^t-t-1\]</div>
+<h3>Masalah nilai awal</h3>
+<p>Transformasikan PD, selesaikan \(Y(s)\), lalu cari inversnya.</p>
+<div class="contoh"><p><b>Contoh 1:</b> \(y''-3y'+2y=0,\ y(0)=1,\ y'(0)=0\)</p>
+\[(s^2-3s+2)Y=s-3\]
+\[Y=\frac{2}{s-1}-\frac{1}{s-2}\ \Rightarrow\ y=2e^t-e^{2t}\]</div>
+<div class="contoh"><p><b>Contoh 2 (fungsi tangga):</b> \(y'+y=u(t-2),\ y(0)=0\)</p>
+\[Y=e^{-2s}\Big(\frac1s-\frac1{s+1}\Big)\]
+\[y=u(t-2)\big(1-e^{-(t-2)}\big)\]</div>
+<h3>Sistem PD</h3>
+<p>Transformasikan setiap persamaan, selesaikan sistem aljabar dalam \(X(s)\) dan \(Y(s)\) (eliminasi atau aturan Cramer), lalu cari invers masing-masing.</p>
 </section>
 
-<section data-menu="Latihan soal">
-  <h2>Latihan soal</h2>
-  <ol><li>[Soal 1]</li><li>[Soal 2]</li></ol>
+<section data-menu="Buku">
+<h2>Buku</h2>
+<p>Persamaan Diferensial Biasa dan Terapannya, Bab 1 sampai 4.</p>
+<p><a href="BUKU_BAB_1_SD_BAB4_TERBARU_2026.pdf" target="_blank">Buka buku (PDF)</a></p>
 </section>
 
-<section data-menu="Tentang">
-  <h2>Tentang</h2>
-  <p>[Profil penyusun, dosen pembimbing, dan daftar pustaka.]</p>
+<section data-menu="UTS">
+<h2>Ujian Tengah Semester</h2>
+<p><a href="UTS_PDB_KAMIS_15_OKT_26.pdf" target="_blank">Buka soal UTS (PDF)</a></p>
 </section>
 
+<section data-menu="UAS">
+<h2>Ujian Akhir Semester</h2>
+<p><a href="Kisi_kisi__PDBA_Ganjil_2026-2027.pdf" target="_blank">Buka kisi-kisi UAS (PDF)</a></p>
+</section>
 </main>
 </div>
 
