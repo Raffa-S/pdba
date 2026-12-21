@@ -55,13 +55,31 @@ section h2{margin-top:0;color:var(--biru)}
 <li>Nyatakan solusi dalam \(a_0\) dan \(a_1\).</li>
 </ol>
 <div class="contoh"><h3>Contoh 1: \(y''+y=0\)</h3>
+<p><b>Langkah 1.</b> Misalkan solusinya:</p>
+\[y=\sum_{n=0}^{\infty}a_nx^n,\qquad y''=\sum_{n=2}^{\infty}n(n-1)a_nx^{n-2}\]
+<p><b>Langkah 2.</b> Substitusi ke PD:</p>
+\[\sum_{n=2}^{\infty}n(n-1)a_nx^{n-2}+\sum_{n=0}^{\infty}a_nx^n=0\]
+<p><b>Langkah 3.</b> Geser indeks suku pertama (ganti \(n\) dengan \(n+2\)):</p>
 \[\sum_{n=0}^{\infty}\big[(n+2)(n+1)a_{n+2}+a_n\big]x^n=0\]
+<p><b>Langkah 4.</b> Setiap koefisien harus nol:</p>
 \[a_{n+2}=-\frac{a_n}{(n+2)(n+1)}\]
+<p><b>Langkah 5.</b> Hitung koefisien:</p>
+\[a_2=-\frac{a_0}{2},\quad a_3=-\frac{a_1}{6},\quad a_4=\frac{a_0}{24},\quad a_5=\frac{a_1}{120}\]
+<p><b>Langkah 6.</b> Kelompokkan suku \(a_0\) dan \(a_1\):</p>
 \[y=a_0\Big(1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots\Big)+a_1\Big(x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\Big)\]
-<p>Jadi \(y=a_0\cos x+a_1\sin x\).</p></div>
-<div class="contoh"><h3>Contoh 2 (persamaan Airy): \(y''-xy=0\)</h3>
+\[y=a_0\cos x+a_1\sin x\]</div>
+
+<div class="contoh"><h3>Contoh 2: \(y''-xy=0\)</h3>
+<p><b>Langkah 1.</b> Substitusi \(y=\sum a_nx^n\):</p>
+\[\sum_{n=2}^{\infty}n(n-1)a_nx^{n-2}-\sum_{n=0}^{\infty}a_nx^{n+1}=0\]
+<p><b>Langkah 2.</b> Samakan pangkat menjadi \(x^n\):</p>
 \[2a_2+\sum_{n=1}^{\infty}\big[(n+2)(n+1)a_{n+2}-a_{n-1}\big]x^n=0\]
-\[a_2=0,\qquad a_{n+2}=\frac{a_{n-1}}{(n+2)(n+1)}\]
+<p><b>Langkah 3.</b> Samakan koefisien dengan nol:</p>
+\[a_2=0,\qquad a_{n+2}=\frac{a_{n-1}}{(n+2)(n+1)},\ n\ge1\]
+<p><b>Langkah 4.</b> Hitung koefisien:</p>
+\[a_3=\frac{a_0}{6},\quad a_4=\frac{a_1}{12},\quad a_5=0\]
+\[a_6=\frac{a_3}{30}=\frac{a_0}{180},\quad a_7=\frac{a_4}{42}=\frac{a_1}{504}\]
+<p><b>Langkah 5.</b> Solusi umum:</p>
 \[y=a_0\Big(1+\frac{x^3}{6}+\frac{x^6}{180}+\cdots\Big)+a_1\Big(x+\frac{x^4}{12}+\frac{x^7}{504}+\cdots\Big)\]</div>
 </section>
 
@@ -79,13 +97,25 @@ section h2{margin-top:0;color:var(--biru)}
 <li>\(r_1-r_2\) bulat positif: \(y_2=Cy_1\ln x+\sum_{n\ge0}b_nx^{n+r_2}\), dengan \(C\) boleh bernilai nol.</li>
 </ol>
 <div class="contoh"><h3>Contoh: \(2xy''+y'+y=0\)</h3>
-<p>Di sini \(p_0=\tfrac12\) dan \(q_0=0\), sehingga \(r(r-\tfrac12)=0\), yaitu \(r_1=\tfrac12\), \(r_2=0\). Substitusi menghasilkan</p>
-\[a_n=-\frac{a_{n-1}}{(n+r)(2n+2r-1)},\quad n\ge1\]
-<p>Untuk \(r=\tfrac12\):</p>
-\[y_1=\sqrt{x}\Big(1-\frac{x}{3}+\frac{x^2}{30}-\frac{x^3}{630}+\cdots\Big)\]
-<p>Untuk \(r=0\):</p>
+<p><b>Langkah 1.</b> Bentuk baku:</p>
+\[y''+\frac{1}{2x}y'+\frac{1}{2x}y=0\]
+<p>Karena \(xP=\tfrac12\) dan \(x^2Q=\tfrac x2\) analitik, \(x=0\) adalah titik singular teratur.</p>
+<p><b>Langkah 2.</b> Misalkan:</p>
+\[y=\sum a_nx^{n+r},\quad y'=\sum(n+r)a_nx^{n+r-1}\]
+\[y''=\sum(n+r)(n+r-1)a_nx^{n+r-2}\]
+<p><b>Langkah 3.</b> Substitusi dan samakan pangkat:</p>
+\[\sum_{n=0}^{\infty}(n+r)(2n+2r-1)a_nx^{n+r-1}+\sum_{n=1}^{\infty}a_{n-1}x^{n+r-1}=0\]
+<p><b>Langkah 4.</b> Dari \(n=0\), dengan \(a_0\ne0\):</p>
+\[r(2r-1)=0\Rightarrow r_1=\tfrac12,\ r_2=0\]
+<p><b>Langkah 5.</b> Relasi rekursi:</p>
+\[a_n=-\frac{a_{n-1}}{(n+r)(2n+2r-1)},\ n\ge1\]
+<p><b>Langkah 6.</b> Untuk \(r=\tfrac12\), \(a_n=-\dfrac{a_{n-1}}{n(2n+1)}\) dan \(a_0=1\):</p>
+\[a_1=-\frac13,\quad a_2=\frac1{30},\quad a_3=-\frac1{630}\]
+\[y_1=\sqrt x\Big(1-\frac x3+\frac{x^2}{30}-\frac{x^3}{630}+\cdots\Big)\]
+<p><b>Langkah 7.</b> Untuk \(r=0\), \(a_n=-\dfrac{a_{n-1}}{n(2n-1)}\) dan \(a_0=1\):</p>
+\[a_1=-1,\quad a_2=\frac16,\quad a_3=-\frac1{90}\]
 \[y_2=1-x+\frac{x^2}{6}-\frac{x^3}{90}+\cdots\]
-<p>Solusi umum: \(y=c_1y_1+c_2y_2\).</p></div>
+<p><b>Langkah 8.</b> Solusi umum: \(y=c_1y_1+c_2y_2\).</p></div>
 </section>
 
 <section data-menu="Laplace">
@@ -104,17 +134,37 @@ section h2{margin-top:0;color:var(--biru)}
 \[\mathcal{L}\Big\{\int_0^tf(\tau)g(t-\tau)\,d\tau\Big\}=F(s)G(s)\]
 <h3>Invers Laplace</h3>
 <p>Gunakan tabel, pecahan parsial, melengkapkan kuadrat, atau konvolusi.</p>
-<div class="contoh"><p><b>Melengkapkan kuadrat</b></p>
-\[\mathcal{L}^{-1}\Big\{\frac{s+3}{(s+1)^2+4}\Big\}=e^{-t}(\cos2t+\sin2t)\]
-<p><b>Konvolusi</b></p>
-\[\mathcal{L}^{-1}\Big\{\frac{1}{s^2(s-1)}\Big\}=\int_0^t\tau e^{t-\tau}d\tau=e^t-t-1\]</div>
+<div class="contoh"><p><b>Contoh:</b> \(\mathcal{L}^{-1}\Big\{\dfrac{s+3}{(s+1)^2+4}\Big\}\)</p>
+<p><b>Langkah 1.</b> Pecah pembilang \(s+3=(s+1)+2\):</p>
+\[\frac{s+1}{(s+1)^2+4}+\frac{2}{(s+1)^2+4}\]
+<p><b>Langkah 2.</b> Gunakan sifat pergeseran:</p>
+\[f(t)=e^{-t}(\cos2t+\sin2t)\]</div>
+
+<div class="contoh"><p><b>Contoh konvolusi:</b> \(\mathcal{L}^{-1}\Big\{\dfrac{1}{s^2(s-1)}\Big\}\)</p>
+<p><b>Langkah 1.</b> \(F=1/s^2\Rightarrow f=t\), dan \(G=1/(s-1)\Rightarrow g=e^t\).</p>
+<p><b>Langkah 2.</b> Susun konvolusinya:</p>
+\[\int_0^t\tau e^{t-\tau}d\tau=e^t\int_0^t\tau e^{-\tau}d\tau\]
+<p><b>Langkah 3.</b> Integral parsial:</p>
+\[e^t\big[1-(t+1)e^{-t}\big]=e^t-t-1\]</div>
+
 <h3>Masalah nilai awal</h3>
-<p>Transformasikan PD, selesaikan \(Y(s)\), lalu cari inversnya.</p>
 <div class="contoh"><p><b>Contoh 1:</b> \(y''-3y'+2y=0,\ y(0)=1,\ y'(0)=0\)</p>
-\[(s^2-3s+2)Y=s-3\]
-\[Y=\frac{2}{s-1}-\frac{1}{s-2}\ \Rightarrow\ y=2e^t-e^{2t}\]</div>
-<div class="contoh"><p><b>Contoh 2 (fungsi tangga):</b> \(y'+y=u(t-2),\ y(0)=0\)</p>
-\[Y=e^{-2s}\Big(\frac1s-\frac1{s+1}\Big)\]
+<p><b>Langkah 1.</b> Transformasikan:</p>
+\[(s^2Y-s)-3(sY-1)+2Y=0\]
+<p><b>Langkah 2.</b> Selesaikan \(Y\):</p>
+\[Y=\frac{s-3}{(s-1)(s-2)}\]
+<p><b>Langkah 3.</b> Pecahan parsial:</p>
+\[\frac{s-3}{(s-1)(s-2)}=\frac{A}{s-1}+\frac{B}{s-2}\]
+\[s-3=A(s-2)+B(s-1)\Rightarrow A=2,\ B=-1\]
+<p><b>Langkah 4.</b> Invers:</p>
+\[y=2e^t-e^{2t}\]</div>
+
+<div class="contoh"><p><b>Contoh 2:</b> \(y'+y=u(t-2),\ y(0)=0\)</p>
+<p><b>Langkah 1.</b> Transformasikan:</p>
+\[sY+Y=\frac{e^{-2s}}{s}\]
+<p><b>Langkah 2.</b> Selesaikan \(Y\) dan pecah:</p>
+\[Y=\frac{e^{-2s}}{s(s+1)}=e^{-2s}\Big(\frac1s-\frac1{s+1}\Big)\]
+<p><b>Langkah 3.</b> Invers dengan teorema pergeseran kedua:</p>
 \[y=u(t-2)\big(1-e^{-(t-2)}\big)\]</div>
 <h3>Sistem PD</h3>
 <p>Transformasikan setiap persamaan, selesaikan sistem aljabar dalam \(X(s)\) dan \(Y(s)\) (eliminasi atau aturan Cramer), lalu cari invers masing-masing.</p>
