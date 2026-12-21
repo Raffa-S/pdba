@@ -250,7 +250,24 @@ section h2{margin-top:0;color:var(--biru)}
 \[-\frac{d}{ds}\Big(\frac{2}{s^2+4}\Big)=\frac{4s}{(s^2+4)^2}\]
 </details></div>
 
-<div class="contoh"><p><b>Soal  
+<div class="contoh"><p><b>Soal 8.</b> Tentukan \(\mathcal{L}^{-1}\Big\{\dfrac{2s+1}{s^2-s-2}\Big\}\).</p>
+<details><summary>Lihat pembahasan</summary>
+<p>Faktorkan penyebut dan gunakan pecahan parsial:</p>
+\[\frac{2s+1}{(s-2)(s+1)}=\frac{A}{s-2}+\frac{B}{s+1}\]
+\[2s+1=A(s+1)+B(s-2)\]
+<p>Masukkan \(s=2\) dan \(s=-1\), diperoleh \(A=\tfrac53\), \(B=\tfrac13\).</p>
+\[f(t)=\frac53e^{2t}+\frac13e^{-t}\]
+</details></div>
+
+<div class="contoh"><p><b>Soal 9.</b> \(y''+4y=8,\ y(0)=0,\ y'(0)=0\)</p>
+<details><summary>Lihat pembahasan</summary>
+<p>Transformasikan kedua ruas:</p>
+\[(s^2+4)Y=\frac8s\]
+\[Y=\frac{8}{s(s^2+4)}=\frac2s-\frac{2s}{s^2+4}\]
+\[y=2-2\cos2t\]
+<p>Cek: \(y(0)=0\) dan \(y'(0)=0\), sesuai syarat awal.</p>
+</details></div>
+</section> 
 <section data-menu="Buku">
 <h2>Buku</h2>
 <p>Persamaan Diferensial Biasa dan Terapannya, Bab 1 sampai 4.</p>
